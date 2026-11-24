@@ -72,20 +72,20 @@ final class Callbacks: PipecatClientDelegate, @unchecked Sendable {
         run { $0.onMicUpdated(mic: mic) }
     }
 
-    func onLocalAudioLevel(level: Float) {
-        run { $0.onLocalAudioLevel(level: level) }
+    func onClientUserAudioLevel(level: Float) {
+        run { $0.onClientUserAudioLevel(level: level) }
     }
 
-    func onRemoteAudioLevel(level: Float, participant: Participant) {
-        run { $0.onRemoteAudioLevel(level: level, participant: participant) }
+    func onClientBotAudioLevel(level: Float) {
+        run { $0.onClientBotAudioLevel(level: level) }
     }
 
-    func onUserAudioLevel(data: AudioLevelData) {
-        run { $0.onUserAudioLevel(data: data) }
+    func onServerUserAudioLevel(data: AudioLevelData) {
+        run { $0.onServerUserAudioLevel(data: data) }
     }
 
-    func onBotAudioLevel(data: AudioLevelData) {
-        run { $0.onBotAudioLevel(data: data) }
+    func onServerBotAudioLevel(data: AudioLevelData) {
+        run { $0.onServerBotAudioLevel(data: data) }
     }
 
     func onUserStartedSpeaking() {

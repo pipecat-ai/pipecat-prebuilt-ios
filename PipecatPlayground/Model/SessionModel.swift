@@ -279,21 +279,21 @@ extension SessionModel {
         selectedAudio = mic
     }
 
-    func onLocalAudioLevel(level: Float) {
+    func onClientUserAudioLevel(level: Float) {
         localLevel = level
     }
 
-    func onRemoteAudioLevel(level: Float, participant: Participant) {
+    func onClientBotAudioLevel(level: Float) {
         botLevel = level
     }
 
     // The bot's own measures, sent when its pipeline enables them, for transports such as
     // SmallWebRTC that report no levels.
-    func onUserAudioLevel(data: AudioLevelData) {
+    func onServerUserAudioLevel(data: AudioLevelData) {
         localLevel = Float(data.value)
     }
 
-    func onBotAudioLevel(data: AudioLevelData) {
+    func onServerBotAudioLevel(data: AudioLevelData) {
         botLevel = Float(data.value)
     }
 
