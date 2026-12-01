@@ -30,13 +30,6 @@ xcodebuild -project PipecatPlayground.xcodeproj -scheme PipecatPlayground \
   -destination 'platform=iOS Simulator,name=iPhone 17' build
 ```
 
-The app gets `PipecatClientIOSSmallWebrtc` and `PipecatClientIOSDaily` from GitHub. Two local packages take the place of what those depend on, for changes not yet released:
+The app gets `PipecatClientIOSSmallWebrtc` and `PipecatClientIOSDaily` from GitHub. A local package takes the place of the `PipecatClientIOS` they depend on, for changes not yet released: `../pipecat-client-ios`, a checkout of [pipecat-client-ios](https://github.com/pipecat-ai/pipecat-client-ios) next to this repository.
 
-- `../pipecat-client-ios`: a checkout of [pipecat-client-ios](https://github.com/pipecat-ai/pipecat-client-ios) next to this repository, in place of the released `PipecatClientIOS`.
-- `LocalPackages/daily-client-ios`: a link to the `local-build` package of a daily-ios checkout, in place of the released `daily-client-ios`. Its `Daily` keeps its copy of WebRTC under a prefix, so it can share the app with the WebRTC that SmallWebRTC uses. Build it with `scripts/local-build/build-daily-ios.sh` in that checkout, and point the link at it:
-
-  ```bash
-  ln -sfn <path to daily-x>/daily-ios/local-build LocalPackages/daily-client-ios
-  ```
-
-A local package replaces the released package of the same name. To build with the released versions instead, remove both local packages from the project, under **Package Dependencies**.
+A local package replaces the released package of the same name. To build with the released `PipecatClientIOS` instead, remove the local package from the project, under **Package Dependencies**.

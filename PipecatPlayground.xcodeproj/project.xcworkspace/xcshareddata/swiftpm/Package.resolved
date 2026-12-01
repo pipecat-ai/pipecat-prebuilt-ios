@@ -1,6 +1,15 @@
 {
-  "originHash" : "0a698b2ed9fa0fa12ff6c83bb4d97ccafb2be75de02239ab4eb3825cf41b4ac9",
+  "originHash" : "53f10a8b939dc123e5c3bdbdb8f8ef487ef212dc5c776475a2de3666ff7f18b4",
   "pins" : [
+    {
+      "identity" : "daily-client-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/daily-co/daily-client-ios.git",
+      "state" : {
+        "revision" : "740dd1b4c7a831adb2928f50b54ab8bf7771751f",
+        "version" : "0.42.0"
+      }
+    },
     {
       "identity" : "pipecat-client-ios-daily",
       "kind" : "remoteSourceControl",

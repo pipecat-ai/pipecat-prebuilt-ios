@@ -121,7 +121,6 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				AB0000000000000000000001 /* XCLocalSwiftPackageReference "../pipecat-client-ios" */,
-				AB0000000000000000000002 /* XCLocalSwiftPackageReference "LocalPackages/daily-client-ios" */,
 				AA0000000000000000000002 /* XCRemoteSwiftPackageReference "pipecat-client-ios-daily" */,
 				AA0000000000000000000003 /* XCRemoteSwiftPackageReference "pipecat-client-ios-small-webrtc" */,
 			);
@@ -298,10 +297,6 @@
 		AB0000000000000000000001 /* XCLocalSwiftPackageReference "../pipecat-client-ios" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "../pipecat-client-ios";
-		};
-		AB0000000000000000000002 /* XCLocalSwiftPackageReference "LocalPackages/daily-client-ios" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "LocalPackages/daily-client-ios";
 		};
 /* End XCLocalSwiftPackageReference section */
 
