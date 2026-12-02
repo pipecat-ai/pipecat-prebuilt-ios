@@ -30,6 +30,6 @@ xcodebuild -project PipecatPlayground.xcodeproj -scheme PipecatPlayground \
   -destination 'platform=iOS Simulator,name=iPhone 17' build
 ```
 
-The app gets `PipecatClientIOSSmallWebrtc` and `PipecatClientIOSDaily` from GitHub. A local package takes the place of the `PipecatClientIOS` they depend on, for changes not yet released: `../pipecat-client-ios`, a checkout of [pipecat-client-ios](https://github.com/pipecat-ai/pipecat-client-ios) next to this repository.
+The app gets [`PipecatClientIOS`](https://github.com/pipecat-ai/pipecat-client-ios), [`PipecatClientIOSDaily`](https://github.com/pipecat-ai/pipecat-client-ios-daily) and [`PipecatClientIOSSmallWebrtc`](https://github.com/pipecat-ai/pipecat-client-ios-small-webrtc) from GitHub, with Swift Package Manager.
 
-A local package replaces the released package of the same name. To build with the released `PipecatClientIOS` instead, remove the local package from the project, under **Package Dependencies**.
+To build with changes not yet released, add a checkout of the package as a local package, under **Package Dependencies**: a local package replaces the released package of the same name.

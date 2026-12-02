@@ -120,7 +120,7 @@
 			mainGroup = A70000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				AB0000000000000000000001 /* XCLocalSwiftPackageReference "../pipecat-client-ios" */,
+				AA0000000000000000000001 /* XCRemoteSwiftPackageReference "pipecat-client-ios" */,
 				AA0000000000000000000002 /* XCRemoteSwiftPackageReference "pipecat-client-ios-daily" */,
 				AA0000000000000000000003 /* XCRemoteSwiftPackageReference "pipecat-client-ios-small-webrtc" */,
 			);
@@ -293,20 +293,21 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		AB0000000000000000000001 /* XCLocalSwiftPackageReference "../pipecat-client-ios" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../pipecat-client-ios";
-		};
-/* End XCLocalSwiftPackageReference section */
-
 /* Begin XCRemoteSwiftPackageReference section */
+		AA0000000000000000000001 /* XCRemoteSwiftPackageReference "pipecat-client-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pipecat-ai/pipecat-client-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.4.0;
+			};
+		};
 		AA0000000000000000000002 /* XCRemoteSwiftPackageReference "pipecat-client-ios-daily" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/pipecat-ai/pipecat-client-ios-daily.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.3.0;
+				minimumVersion = 1.4.0;
 			};
 		};
 		AA0000000000000000000003 /* XCRemoteSwiftPackageReference "pipecat-client-ios-small-webrtc" */ = {
@@ -314,7 +315,7 @@
 			repositoryURL = "https://github.com/pipecat-ai/pipecat-client-ios-small-webrtc.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.3.0;
+				minimumVersion = 1.4.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -322,6 +323,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		A30000000000000000000001 /* PipecatClientIOS */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000001 /* XCRemoteSwiftPackageReference "pipecat-client-ios" */;
 			productName = PipecatClientIOS;
 		};
 		A30000000000000000000002 /* PipecatClientIOSDaily */ = {
