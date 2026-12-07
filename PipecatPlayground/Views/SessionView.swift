@@ -196,6 +196,7 @@ private struct ControlBar: View {
                 label: model.micEnabled ? "Mute" : "Unmute",
                 icon: model.micEnabled ? "mic.fill" : "mic.slash.fill",
                 active: model.micEnabled,
+                ring: model.micEnabled ? min(max(model.localLevel, 0), 1) : 0,
                 action: model.toggleMic
             )
             ControlButton(
@@ -219,6 +220,8 @@ private struct ControlButton: View {
     let icon: String
     let active: Bool
     var destructive = false
+    /// How loud the user is, from 0 to 1, shown as a ring that thickens and fades in, as on Android.
+    var ring: Float = 0
     let action: () -> Void
 
     var body: some View {
@@ -228,6 +231,11 @@ private struct ControlButton: View {
                 .frame(width: 50, height: 50)
                 .foregroundStyle(destructive || !active ? Color.white : Color.primary)
                 .background(background, in: Circle())
+                .overlay {
+                    Circle()
+                        .strokeBorder(Color.accentColor.opacity(Double(ring)), lineWidth: 2 + 4 * CGFloat(ring))
+                        .animation(.easeOut(duration: 0.1), value: ring)
+                }
         }
         .accessibilityLabel(label)
     }
