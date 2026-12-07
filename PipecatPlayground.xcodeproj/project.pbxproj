@@ -218,7 +218,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = PipecatPlayground/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Pipecat Playground";
+				INFOPLIST_KEY_CFBundleDisplayName = "Pipecat Prebuilt";
 				INFOPLIST_KEY_NSCameraUsageDescription = "The camera shows you to the bot, and scans a bot's QR code.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone lets you talk to the bot.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -249,7 +249,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = PipecatPlayground/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Pipecat Playground";
+				INFOPLIST_KEY_CFBundleDisplayName = "Pipecat Prebuilt";
 				INFOPLIST_KEY_NSCameraUsageDescription = "The camera shows you to the bot, and scans a bot's QR code.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone lets you talk to the bot.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

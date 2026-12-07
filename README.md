@@ -1,4 +1,4 @@
-# Pipecat Playground for iOS
+# Pipecat Prebuilt for iOS
 
 The iOS version of the [Pipecat prebuilt](https://github.com/pipecat-ai/pipecat-prebuilt): an app that talks to any Pipecat bot, without building a client. It calls the bot's `/start` endpoint with the same request as the web prebuilt at `/client`, so a bot that works there works here.
 

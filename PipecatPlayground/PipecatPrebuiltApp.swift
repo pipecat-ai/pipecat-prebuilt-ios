@@ -2,7 +2,7 @@ import AVFoundation
 import SwiftUI
 
 @main
-struct PipecatPlaygroundApp: App {
+struct PipecatPrebuiltApp: App {
     @State private var model = SessionModel()
 
     var body: some Scene {

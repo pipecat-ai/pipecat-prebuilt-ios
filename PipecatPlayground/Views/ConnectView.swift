@@ -91,7 +91,7 @@ struct ConnectView: View {
                     }
                 }
             }
-            .navigationTitle("Pipecat Playground")
+            .navigationTitle("Pipecat Prebuilt")
             .fullScreenCover(isPresented: $scanning) {
                 QRScannerView { code in
                     scanning = false
