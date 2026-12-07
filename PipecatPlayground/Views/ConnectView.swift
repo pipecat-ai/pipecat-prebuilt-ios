@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// The first screen: the bot's address, typed or scanned, the transport, and the recent bots.
+/// The first screen: the bot's address, typed or scanned, and the recent bots. The transport comes
+/// from the bot's `/status`, or from the user when that leaves more than one.
 struct ConnectView: View {
     @Bindable var model: SessionModel
     @Binding var url: String
-    @Binding var transport: TransportKind
-    let onConnect: (BotEndpoint) -> Void
+    let onConnect: (BotTarget) -> Void
 
     @State private var scanning = false
 
@@ -34,26 +34,22 @@ struct ConnectView: View {
                     }
                 }
 
-                Section("Transport") {
-                    Picker("Transport", selection: $transport) {
-                        ForEach(TransportKind.allCases) { kind in
-                            Text(kind.label).tag(kind)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-                }
-
                 Section {
                     Button(action: connect) {
-                        Text("Connect")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
+                        HStack(spacing: 8) {
+                            if model.checking != nil {
+                                ProgressView()
+                                Text("Checking bot…")
+                            } else {
+                                Text("Connect")
+                            }
+                        }
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
-                    .disabled(url.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .disabled(url.trimmingCharacters(in: .whitespaces).isEmpty || model.checking != nil)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
                 }
@@ -69,7 +65,7 @@ struct ConnectView: View {
                     Section("Recent") {
                         ForEach(model.recent, id: \.self) { bot in
                             Button {
-                                onConnect(bot)
+                                onConnect(BotTarget(url: bot.url, transport: bot.transport))
                             } label: {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(bot.url)
@@ -77,6 +73,13 @@ struct ConnectView: View {
                                     Text(bot.transport.label)
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
+                                }
+                            }
+                            .disabled(model.checking != nil)
+                            .contextMenu {
+                                Button("Choose Transport…", systemImage: "arrow.left.arrow.right") {
+                                    url = bot.url
+                                    model.open(BotTarget(url: bot.url), pick: true)
                                 }
                             }
                             .swipeActions {
@@ -92,19 +95,84 @@ struct ConnectView: View {
             .fullScreenCover(isPresented: $scanning) {
                 QRScannerView { code in
                     scanning = false
-                    if let endpoint = BotEndpoint.parse(code, fallback: transport) {
-                        onConnect(endpoint)
+                    if let target = BotTarget.parse(code) {
+                        onConnect(target)
                     } else {
                         model.error = "That QR code holds no bot URL."
                     }
                 }
             }
+            .sheet(item: $model.choice) { choice in
+                TransportPicker(choice: choice, onPick: model.choose)
+            }
         }
     }
 
     private func connect() {
-        if let endpoint = BotEndpoint.parse(url, fallback: transport) {
-            onConnect(endpoint)
+        if let target = BotTarget.parse(url) {
+            onConnect(target)
         }
+    }
+}
+
+/// Asks which transport to connect with, from those the bot and the app support, in a sheet at the
+/// bottom of the screen sized to its content.
+private struct TransportPicker: View {
+    let choice: TransportChoice
+    let onPick: (TransportKind) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var height: CGFloat = 280
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Choose a transport")
+                .font(.title3.weight(.semibold))
+            Text(choice.url)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .truncationMode(.middle)
+
+            VStack(spacing: 0) {
+                ForEach(Array(choice.options.enumerated()), id: \.element) { index, kind in
+                    if index > 0 {
+                        Divider().padding(.leading, 16)
+                    }
+                    Button {
+                        onPick(kind)
+                    } label: {
+                        HStack {
+                            Text(kind.label)
+                                .foregroundStyle(.primary)
+                            Spacer()
+                            if kind == choice.lastUsed {
+                                Text("Last used")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 13)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
+            .padding(.top, 12)
+
+            Button("Cancel") {
+                dismiss()
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 14)
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 24)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+        .presentationDetents([.height(height)])
+        .presentationDragIndicator(.visible)
+        .presentationBackground(Color(.systemGroupedBackground))
     }
 }

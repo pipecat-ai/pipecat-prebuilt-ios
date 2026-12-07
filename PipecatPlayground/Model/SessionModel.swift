@@ -4,6 +4,16 @@ import PipecatClientIOS
 import PipecatClientIOSDaily
 import PipecatClientIOSSmallWebrtc
 
+/// A bot whose transport the user picks, from those it and the app support.
+struct TransportChoice: Identifiable {
+    let url: String
+    let options: [TransportKind]
+    /// The transport used most recently with this bot, if it is one of the options.
+    let lastUsed: TransportKind?
+
+    var id: String { url }
+}
+
 /// The session with a bot: owns the `PipecatClient`, and turns its callbacks into the state the
 /// screens show.
 @MainActor
@@ -23,6 +33,13 @@ final class SessionModel {
 
     /// The last spoken status logged for each segment, so progress updates log only once.
     @ObservationIgnored private var loggedStatus: [Int: BotOutputData.SpokenStatus?] = [:]
+
+    /// Tells the latest `open` from one the user has since replaced.
+    @ObservationIgnored private var opening = 0
+    /// The URL whose `/status` is being read, before connecting.
+    private(set) var checking: String?
+    /// Set when the transport can't be chosen without the user; cleared when the picker closes.
+    var choice: TransportChoice?
 
     private(set) var endpoint: BotEndpoint?
     private(set) var inSession = false
@@ -59,6 +76,54 @@ final class SessionModel {
 
     var localVideo: MediaTrackId? {
         camEnabled ? tracks?.local.video?.id : nil
+    }
+
+    /// Connects to the bot at `target.url` with a transport it supports, read from its runner's
+    /// `/status`: the one the target names (from a link or a recent bot), or the only one.
+    /// Otherwise, or when `pick` is set, the user picks from `choice`, with the one used most
+    /// recently with this bot marked.
+    func open(_ target: BotTarget, pick: Bool = false) {
+        guard BotURL.endpoint("start", of: target.url) != nil else {
+            error = "\(target.url) isn't a bot URL."
+            return
+        }
+        opening += 1
+        let attempt = opening
+        checking = target.url
+        choice = nil
+        error = nil
+        Task {
+            let transports = await BotTransports.fetch(for: target.url)
+            guard attempt == opening else { return }
+            checking = nil
+
+            let supported = transports.supported
+            if supported.isEmpty {
+                if case let .known(_, offered) = transports, !offered.isEmpty {
+                    error = "This bot runs with \(offered.joined(separator: ", ")), which the app doesn't support."
+                } else {
+                    error = "This bot's runner lists no transports."
+                }
+                return
+            }
+            if !pick, let transport = transports.choose(named: target.transport) {
+                connect(BotEndpoint(url: target.url, transport: transport))
+                return
+            }
+            let lastUsed = recent.first { $0.url == target.url }?.transport
+            choice = TransportChoice(
+                url: target.url,
+                options: supported,
+                lastUsed: lastUsed.flatMap { supported.contains($0) ? $0 : nil }
+            )
+        }
+    }
+
+    /// Connects to the bot in `choice` with the transport the user picked.
+    func choose(_ transport: TransportKind) {
+        guard let choice else { return }
+        self.choice = nil
+        connect(BotEndpoint(url: choice.url, transport: transport))
     }
 
     func connect(_ endpoint: BotEndpoint) {
