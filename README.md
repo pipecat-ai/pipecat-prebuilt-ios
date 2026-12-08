@@ -2,6 +2,8 @@
 
 The iOS version of the [Pipecat prebuilt](https://github.com/pipecat-ai/pipecat-prebuilt): an app that talks to any Pipecat bot, without building a client. It calls the bot's `/start` endpoint with the same request as the web prebuilt at `/client`, so a bot that works there works here.
 
+Ideal for development, debugging, and quick prototyping.
+
 - **Connect:** type the bot's URL or scan a QR code, and connect. The app reads the bot's transports from the runner's `/status`, and asks between SmallWebRTC and Daily only when the bot supports both. Recent bots are kept for one-tap reconnects.
 - **Session:** the bot fills the screen, with its video when it sends some and the conversation otherwise. The controls float over it: Mic, Camera, Audio (output), Panels and Leave. Tap the screen to hide or show them.
 - **Panels:** the web console's panes in a sheet: Conversation (karaoke, captions or instant text), Metrics (latencies and usage), Events (every RTVI event, filterable) and Info.
