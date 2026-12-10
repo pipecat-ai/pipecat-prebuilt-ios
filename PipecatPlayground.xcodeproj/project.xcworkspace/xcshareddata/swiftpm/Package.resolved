@@ -1,0 +1,51 @@
+{
+  "originHash" : "59534dea71888ffbef8a8679a484c861509ae2be69662dcbc20cf7574270e3d6",
+  "pins" : [
+    {
+      "identity" : "daily-client-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/daily-co/daily-client-ios.git",
+      "state" : {
+        "revision" : "740dd1b4c7a831adb2928f50b54ab8bf7771751f",
+        "version" : "0.42.0"
+      }
+    },
+    {
+      "identity" : "pipecat-client-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/pipecat-ai/pipecat-client-ios.git",
+      "state" : {
+        "revision" : "ffca394768ef5b9b87421f53b0ccb7b19a1c5c35",
+        "version" : "1.4.0"
+      }
+    },
+    {
+      "identity" : "pipecat-client-ios-daily",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/pipecat-ai/pipecat-client-ios-daily.git",
+      "state" : {
+        "revision" : "f25b65d6922c6ea619a61d26de978cea88e6ebae",
+        "version" : "1.4.0"
+      }
+    },
+    {
+      "identity" : "pipecat-client-ios-small-webrtc",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/pipecat-ai/pipecat-client-ios-small-webrtc.git",
+      "state" : {
+        "revision" : "1e6b1465a900e2d1ecf7125270885ab3355b0eef",
+        "version" : "1.4.0"
+      }
+    },
+    {
+      "identity" : "webrtc",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/stasel/WebRTC",
+      "state" : {
+        "revision" : "5b2eb61cace7d62726b29a38b768b07d6bc55c45",
+        "version" : "134.0.0"
+      }
+    }
+  ],
+  "version" : 3
+}
