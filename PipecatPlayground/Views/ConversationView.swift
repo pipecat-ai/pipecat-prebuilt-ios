@@ -18,7 +18,7 @@ struct TranscriptList: View {
                         case .bot(let message):
                             let text = botText(message, mode: mode)
                             if !text.characters.isEmpty {
-                                Bubble(text: text, fromUser: false)
+                                Bubble(text: text, fromUser: false, speaker: message.speaker)
                             }
                         }
                     }
@@ -70,11 +70,27 @@ func botText(_ message: BotMessage, mode: TextMode) -> AttributedString {
 private struct Bubble: View {
     let text: AttributedString
     let fromUser: Bool
+    /// The bot's voice that says the text, shown above it when the bot names one.
+    var speaker: String? = nil
 
     var body: some View {
         HStack {
             if fromUser { Spacer(minLength: 48) }
-            Text(text)
+            VStack(alignment: .leading, spacing: 4) {
+                if let speaker {
+                    Text(speaker)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .padding(.leading, 14)
+                }
+                bubble
+            }
+            if !fromUser { Spacer(minLength: 48) }
+        }
+    }
+
+    private var bubble: some View {
+        Text(text)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
                 .foregroundStyle(fromUser ? Color.white : Color.primary)
@@ -83,8 +99,6 @@ private struct Bubble: View {
                     in: RoundedRectangle(cornerRadius: 18)
                 )
                 .textSelection(.enabled)
-            if !fromUser { Spacer(minLength: 48) }
-        }
     }
 }
 

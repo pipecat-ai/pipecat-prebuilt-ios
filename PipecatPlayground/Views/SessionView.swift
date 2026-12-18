@@ -144,7 +144,7 @@ private struct Caption: View {
         if case .bot(let message) = model.conversation.items.last {
             let text = botText(message, mode: model.textMode == .instant ? .instant : .captions)
             if !text.characters.isEmpty {
-                Text(text)
+                Text(message.speaker.map { AttributedString("\($0): ") + text } ?? text)
                     .font(.title3)
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)

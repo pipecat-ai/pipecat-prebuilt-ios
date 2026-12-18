@@ -34,6 +34,9 @@ final class SessionModel {
     /// The last spoken status logged for each segment, so progress updates log only once.
     @ObservationIgnored private var loggedStatus: [Int: BotOutputData.SpokenStatus?] = [:]
 
+    /// The last speaker logged from `bot-output` (RTVI 2.5.0+), so each change of voice logs once.
+    @ObservationIgnored private var loggedSpeaker: TranscriptionSpeaker?
+
     /// Tells the latest `open` from one the user has since replaced.
     @ObservationIgnored private var opening = 0
     /// The URL whose `/status` is being read, before connecting.
@@ -139,6 +142,7 @@ final class SessionModel {
         metrics.clear()
         events.clear()
         loggedStatus = [:]
+        loggedSpeaker = nil
         error = nil
         botReady = nil
         tracks = nil
@@ -410,6 +414,10 @@ extension SessionModel {
 
     func onBotOutput(data: BotOutputData) {
         conversation.onBotOutput(data)
+        if let speaker = data.speaker, speaker != loggedSpeaker {
+            loggedSpeaker = speaker
+            log("botSpeaker", speaker)
+        }
         if data.outputType == .word {
             return
         }
