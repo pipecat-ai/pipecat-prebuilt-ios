@@ -34,6 +34,8 @@ struct UserMessage {
 
 struct BotMessage {
     let id: Int
+    /// Who says the message, when the bot speaks with several voices (RTVI 2.5.0+).
+    var speaker: String?
     var segments: [BotSegment]
 }
 
@@ -106,20 +108,36 @@ final class Conversation {
                 0
             }
 
-        guard case .bot(var message) = items.last else {
-            let segment = BotSegment(segmentId: data.segmentId, text: data.text, spokenChars: spokenChars)
-            items.append(.bot(BotMessage(id: nextId, segments: [segment])))
+        // A segment's progress can come after another voice's text started a newer message.
+        if let segmentId = data.segmentId, let (item, index) = findSegment(segmentId),
+            case .bot(var message) = items[item]
+        {
+            message.segments[index].spokenChars = max(message.segments[index].spokenChars, spokenChars)
+            items[item] = .bot(message)
+            return
+        }
+
+        let segment = BotSegment(segmentId: data.segmentId, text: data.text, spokenChars: spokenChars)
+        let speaker = data.speaker?.label
+        // A new voice starts its own message.
+        guard case .bot(var message) = items.last, speaker == nil || speaker == message.speaker else {
+            items.append(.bot(BotMessage(id: nextId, speaker: speaker, segments: [segment])))
             nextId += 1
             return
         }
-        if let segmentId = data.segmentId,
-            let index = message.segments.firstIndex(where: { $0.segmentId == segmentId })
-        {
-            message.segments[index].spokenChars = max(message.segments[index].spokenChars, spokenChars)
-        } else {
-            message.segments.append(BotSegment(segmentId: data.segmentId, text: data.text, spokenChars: spokenChars))
-        }
+        message.segments.append(segment)
         items[items.count - 1] = .bot(message)
+    }
+
+    /// The bot message holding the segment with `segmentId`, newest first, and the segment's index in it.
+    private func findSegment(_ segmentId: Int) -> (Int, Int)? {
+        for item in items.indices.reversed() {
+            guard case .bot(let message) = items[item] else { continue }
+            if let index = message.segments.firstIndex(where: { $0.segmentId == segmentId }) {
+                return (item, index)
+            }
+        }
+        return nil
     }
 
     private func onWordSpoken(_ data: BotOutputData) {

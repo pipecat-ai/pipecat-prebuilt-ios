@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pipecat-ai/pipecat-client-ios.git",
       "state" : {
-        "revision" : "ffca394768ef5b9b87421f53b0ccb7b19a1c5c35",
-        "version" : "1.4.0"
+        "revision" : "977db87c1553c86e43c9c9fb107d51249975b951",
+        "version" : "1.5.0"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pipecat-ai/pipecat-client-ios-daily.git",
       "state" : {
-        "revision" : "f25b65d6922c6ea619a61d26de978cea88e6ebae",
-        "version" : "1.4.0"
+        "revision" : "801c9776cf79e915c39a84e1586ad8bd257b243c",
+        "version" : "1.5.0"
       }
     },
     {
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pipecat-ai/pipecat-client-ios-small-webrtc.git",
       "state" : {
-        "revision" : "1e6b1465a900e2d1ecf7125270885ab3355b0eef",
-        "version" : "1.4.0"
+        "revision" : "af7aef12529d7f5c3295e995d607baeb9176d6a1",
+        "version" : "1.5.0"
       }
     },
     {
