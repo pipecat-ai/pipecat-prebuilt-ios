@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pipecat-ai/pipecat-client-ios.git",
       "state" : {
-        "revision" : "ffca394768ef5b9b87421f53b0ccb7b19a1c5c35",
-        "version" : "1.4.0"
+        "branch" : "filipi/rtvi_2.5.0",
+        "revision" : "eb3c7b9d251fb914a847c745472b4e1857ca304b"
       }
     },
     {

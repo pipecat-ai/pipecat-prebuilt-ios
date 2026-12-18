@@ -298,8 +298,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/pipecat-ai/pipecat-client-ios.git";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.4.0;
+				branch = "filipi/rtvi_2.5.0";
+				kind = branch;
 			};
 		};
 		AA0000000000000000000002 /* XCRemoteSwiftPackageReference "pipecat-client-ios-daily" */ = {
